@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# promptfoo
+.promptfoo/
+evals/results*.json
+evals/output/
+# local fixtures may contain real PII
+test/fixtures/**/private/

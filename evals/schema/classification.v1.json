@@ -1,0 +1,129 @@
+{
+  "type": "json_schema",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "sentiment",
+      "topics",
+      "primary_topic",
+      "urgency",
+      "urgency_reason",
+      "order_channel",
+      "outlet_mention",
+      "language",
+      "suggested_reply",
+      "injection_suspected",
+      "confidence"
+    ],
+    "properties": {
+      "sentiment": {
+        "type": "string",
+        "enum": [
+          "positive",
+          "neutral",
+          "negative",
+          "mixed"
+        ]
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "evidence"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "enum": [
+                "food_quality",
+                "food_temperature",
+                "portion_size",
+                "order_accuracy",
+                "wait_time",
+                "delivery",
+                "packaging",
+                "staff_behaviour",
+                "hygiene",
+                "food_safety",
+                "pricing_value",
+                "billing_payment",
+                "offers_loyalty",
+                "app_ordering",
+                "ambience",
+                "other"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "description": "Exact quote from the review, max 120 chars"
+            }
+          }
+        }
+      },
+      "primary_topic": {
+        "type": "string",
+        "enum": [
+          "food_quality",
+          "food_temperature",
+          "portion_size",
+          "order_accuracy",
+          "wait_time",
+          "delivery",
+          "packaging",
+          "staff_behaviour",
+          "hygiene",
+          "food_safety",
+          "pricing_value",
+          "billing_payment",
+          "offers_loyalty",
+          "app_ordering",
+          "ambience",
+          "other"
+        ]
+      },
+      "urgency": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "urgency_reason": {
+        "type": "string"
+      },
+      "order_channel": {
+        "type": "string",
+        "enum": [
+          "dine_in",
+          "takeaway",
+          "delivery",
+          "unknown"
+        ]
+      },
+      "outlet_mention": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "language": {
+        "type": "string"
+      },
+      "suggested_reply": {
+        "type": "string"
+      },
+      "injection_suspected": {
+        "type": "boolean"
+      },
+      "confidence": {
+        "type": "number"
+      }
+    }
+  }
+}
